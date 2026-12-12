@@ -1,0 +1,18 @@
+# Bundle layer for dsh-codebuddy.
+#
+# The bridge URL is the only required setting, and it already defaults to
+# http://127.0.0.1:18900. Put machine-specific settings (bridge script path,
+# Python path, allow/deny lists) in your profile's cordis.patch.yml instead,
+# so this package stays portable:
+#
+#   - id: dsh-codebuddy
+#     name: dsh-codebuddy
+#     config:
+#       bridgeScript: D:\WorkBuddy\_全局资产\cbcli\cb_bridge.py
+#
+- insert:
+    - id: dsh-codebuddy
+      name: dsh-codebuddy
+      config:
+        provider: codebuddy
+        bridgeUrl: http://127.0.0.1:18900

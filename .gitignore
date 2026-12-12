@@ -1,0 +1,6 @@
+node_modules/
+_ref/
+_tools/
+*.log
+.DS_Store
+dist/

@@ -1,0 +1,39 @@
+{
+  "name": "dsh-codebuddy",
+  "version": "0.1.0",
+  "description": "Live CodeBuddy model catalog for DeepSeek Harness, backed by the local CodeBuddy CLI bridge",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "codebuddy",
+    "llm",
+    "openai-compatible"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs list",
+    "smoke:text": "node test/smoke.mjs text",
+    "smoke:tools": "node test/smoke.mjs tools"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

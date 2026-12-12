@@ -35,5 +35,13 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cctvf4/dsh-codebuddy-connect.git"
+  },
+  "homepage": "https://github.com/cctvf4/dsh-codebuddy-connect#readme",
+  "bugs": {
+    "url": "https://github.com/cctvf4/dsh-codebuddy-connect/issues"
   }
 }

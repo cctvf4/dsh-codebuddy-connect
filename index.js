@@ -112,6 +112,18 @@ export class CodeBuddyAdapter {
     return undefined
   }
 
+  /**
+   * Identity image projection: this adapter forwards whatever the harness
+   * normalized (data URL, same pixels), so the request target is the input.
+   */
+  imageRequestTarget(provider, model, image) {
+    return {
+      width: image?.width,
+      height: image?.height,
+      maxBytes: image?.bytes,
+    }
+  }
+
   async listModels(provider) {
     const entries = await this.catalog()
     return entries.map((entry) => this.listInfo(provider, entry))

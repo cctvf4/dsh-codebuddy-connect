@@ -1,6 +1,6 @@
 {
   "name": "dsh-codebuddy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Live CodeBuddy model catalog for DeepSeek Harness, backed by the local CodeBuddy CLI bridge",
   "type": "module",
   "main": "index.js",

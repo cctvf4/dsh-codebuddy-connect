@@ -18,7 +18,7 @@ export const inject = ['llm']
 
 const DEFAULTS = {
   provider: 'codebuddy',
-  providerName: 'CodeBuddy',
+  providerName: 'CodeBuddy · 五观',
   bridgeUrl: 'http://127.0.0.1:18900',
   token: '',
   mode: 'model', // model = 裸模型快路径；agent = 桥接端完整 agent（整单委派）
@@ -561,9 +561,11 @@ export class CodeBuddyAdapter {
     }
   }
 
-  async ping(timeoutMs = 1_500) {
+  async ping(timeoutMs = 5_000) {
     try {
-      const res = await this.request(`${this.settings.bridgeUrl}/v1/status`, { method: 'GET' }, undefined, timeoutMs)
+      // /v1/status 会让桥接去问一遍 CLI，冷启动要 2s+；/v1/models 是纯内存目录（~30ms），
+      // 它同时也是 catalog 的数据源，拿它当健康探针又快又准。
+      const res = await this.request(`${this.settings.bridgeUrl}/v1/models`, { method: 'GET' }, undefined, timeoutMs)
       return res.ok
     } catch {
       return false

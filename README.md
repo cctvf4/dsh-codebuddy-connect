@@ -4,6 +4,8 @@
 
 DSH 插件 · 零依赖 · 不需要改 DSH 源码。
 
+仓库：<https://github.com/cctvf4/dsh-codebuddy-connect>
+
 ```text
 DSH 模型选择器
    └── CodeBuddy 供应商（本插件）
@@ -33,9 +35,15 @@ DSH 模型选择器
 
 ## 安装
 
-### 从源码目录安装（当前可用）
+### 从 GitHub 安装（推荐）
 
 在 DSH 的 profile 目录（`~/.dsh/profiles/<name>`）执行：
+
+```bash
+pnpm add github:cctvf4/dsh-codebuddy-connect
+```
+
+### 从本地目录安装
 
 ```bash
 pnpm add file:/absolute/path/to/dsh-codebuddy
@@ -120,15 +128,20 @@ node test/smoke.mjs tools   # 一轮带工具的补全，验证 tool-call 块
 
 ## 发布到 GitHub
 
+仓库已在这个地址：<https://github.com/cctvf4/dsh-codebuddy-connect>，`main` 分支就是可装版本。
+
+自己复刻一份的话：
+
 ```bash
-cd dsh-codebuddy
 git init -b main
 git add .
 git commit -m "feat: CodeBuddy provider for DeepSeek Harness"
-# 先在 GitHub 建空仓库 dsh-codebuddy（不要勾 README）
-git remote add origin https://github.com/<you>/dsh-codebuddy.git
+# 先在 GitHub 建空仓库（不要勾 README），再：
+git remote add origin https://github.com/<you>/<repo>.git
 git push -u origin main
 ```
+
+注意：用 `gh` 的设备码登录推带 `.github/workflows/` 的提交，会因 token 缺 `workflow` scope 被拒；要么 `gh auth refresh -s workflow`，要么先不放 workflow 文件。
 
 可选：想让人 `pnpm add dsh-codebuddy` 就用 `npm publish`（先 `npm login`，包名没被占的话）。
 
